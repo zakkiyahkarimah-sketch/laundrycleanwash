@@ -3,6 +3,10 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\Admin\PelangganController as AdminPelangganController;
+use App\Http\Controllers\Admin\LayananController as AdminLayananController;
+use App\Http\Controllers\Admin\VoucherController as AdminVoucherController;
+use App\Http\Controllers\Kasir\PelangganController as KasirPelangganController;
 
 /*
 |--------------------------------------------------------------------------
@@ -30,17 +34,18 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:Admin'])->grou
         return 'Kelola Pengguna';
     })->name('users.index');
 
-    Route::get('/layanan', function () {
-        return 'Layanan & Tarif';
-    })->name('layanan.index');
+    // Master Data Pelanggan
+    Route::resource('pelanggan', AdminPelangganController::class)->except(['create', 'show', 'edit']);
 
-    Route::get('/vouchers', function () {
-        return 'Kelola Voucher';
-    })->name('vouchers.index');
+    // Master Data Layanan, Tarif & Tahap
+    Route::resource('layanan', AdminLayananController::class)->except(['create', 'show', 'edit']);
+    Route::post('layanan/{layanan}/tarif', [AdminLayananController::class, 'storeTarif'])->name('layanan.tarif.store');
+    Route::delete('tarif/{tarif}', [AdminLayananController::class, 'destroyTarif'])->name('tarif.destroy');
+    Route::post('layanan/{layanan}/tahap', [AdminLayananController::class, 'storeTahap'])->name('layanan.tahap.store');
+    Route::delete('tahap/{tahap}', [AdminLayananController::class, 'destroyTahap'])->name('tahap.destroy');
 
-    Route::get('/pelanggan', function () {
-        return 'Data Pelanggan Admin';
-    })->name('pelanggan.index');
+    // Master Data Voucher
+    Route::resource('vouchers', AdminVoucherController::class)->except(['create', 'show', 'edit']);
 });
 
 // Role: Kasir & Admin
@@ -53,9 +58,11 @@ Route::prefix('kasir')->name('kasir.')->middleware(['auth', 'role:Kasir,Admin'])
         return view('kasir.transaksi.index');
     })->name('transaksi.create');
 
-    Route::get('/pelanggan', function () {
-        return 'Data Pelanggan Kasir';
-    })->name('pelanggan.index');
+    // Pelanggan di Kasir
+    Route::get('/pelanggan', [KasirPelangganController::class, 'index'])->name('pelanggan.index');
+    Route::post('/pelanggan', [KasirPelangganController::class, 'store'])->name('pelanggan.store');
+    Route::put('/pelanggan/{pelanggan}', [KasirPelangganController::class, 'update'])->name('pelanggan.update');
+    Route::get('/pelanggan/search-json', [KasirPelangganController::class, 'searchJson'])->name('pelanggan.search.json');
 });
 
 // Role: Produksi & Admin

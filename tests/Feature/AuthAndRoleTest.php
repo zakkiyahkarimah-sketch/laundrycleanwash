@@ -81,21 +81,6 @@ class AuthAndRoleTest extends TestCase
         $this->assertEquals('Pengantar', $user->role);
     }
 
-    public function test_pelanggan_can_login_and_is_redirected_to_pelanggan_dashboard(): void
-    {
-        $response = $this->post('/login', [
-            'username' => 'siti',
-            'password' => 'siti123',
-        ]);
-
-        $response->assertRedirect(route('pelanggan.dashboard'));
-        $this->assertAuthenticated();
-        /** @var User $user */
-        $user = auth()->user();
-        $this->assertEquals('Pelanggan', $user->role);
-        $this->assertNotNull($user->pelanggan_id);
-    }
-
     public function test_invalid_credentials_are_rejected(): void
     {
         $response = $this->from('/login')->post('/login', [
@@ -127,14 +112,16 @@ class AuthAndRoleTest extends TestCase
         $response->assertStatus(403);
     }
 
-    public function test_pelanggan_cannot_access_admin_or_kasir_routes(): void
+    public function test_produksi_and_pengantar_cannot_access_admin_or_kasir_routes(): void
     {
-        $pelanggan = User::where('username', 'siti')->first();
+        $produksi = User::where('username', 'produksi')->first();
+        $pengantar = User::where('username', 'pengantar')->first();
 
-        $this->actingAs($pelanggan)->get('/admin/dashboard')->assertStatus(403);
-        $this->actingAs($pelanggan)->get('/kasir/transaksi')->assertStatus(403);
-        $this->actingAs($pelanggan)->get('/produksi/antrean')->assertStatus(403);
-        $this->actingAs($pelanggan)->get('/pengantar/tugas')->assertStatus(403);
+        $this->actingAs($produksi)->get('/admin/dashboard')->assertStatus(403);
+        $this->actingAs($produksi)->get('/kasir/transaksi')->assertStatus(403);
+
+        $this->actingAs($pengantar)->get('/admin/dashboard')->assertStatus(403);
+        $this->actingAs($pengantar)->get('/kasir/transaksi')->assertStatus(403);
     }
 
     public function test_unauthenticated_user_redirected_to_login(): void
@@ -143,6 +130,5 @@ class AuthAndRoleTest extends TestCase
         $this->get('/kasir/transaksi')->assertRedirect(route('login'));
         $this->get('/produksi/antrean')->assertRedirect(route('login'));
         $this->get('/pengantar/tugas')->assertRedirect(route('login'));
-        $this->get('/pelanggan/dashboard')->assertRedirect(route('login'));
     }
 }

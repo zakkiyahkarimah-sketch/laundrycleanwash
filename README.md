@@ -2,7 +2,7 @@
 
 Sistem Informasi Laundry **CleanWash** adalah aplikasi web berbasis **Laravel 11 (PHP 8.3/8.4)**, **MySQL 8**, dan **Blade + Tailwind CSS** yang dibangun secara ketat berdasarkan spesifikasi model UML (Class Diagram, Use Case Diagram, Activity Diagram, dan Sequence Diagram).
 
-Aplikasi ini mengelola alur operasional laundry secara menyeluruh melalui **5 peran pengguna (Role-Based Access Control / RBAC)** dengan layout, tema warna, dan hak akses server-side yang terisolasi.
+Aplikasi ini mengelola alur operasional laundry secara menyeluruh melalui **4 peran staf operasional (Role-Based Access Control / RBAC)** dengan layout, tema warna, dan hak akses server-side yang terisolasi, serta dilengkapi **Web Profile Publik & Pelacakan Mandiri** sesuai referensi desain *EXPRESS Fast and Clean*.
 
 ---
 
@@ -43,23 +43,23 @@ php artisan migrate:fresh --seed
 php artisan serve
 ```
 
-Aplikasi dapat langsung diakses pada peramban melalui alamat: **`http://127.0.0.1:8000`**
+- **Halaman Utama (Web Profile & Lacak Nota):** **`http://127.0.0.1:8000`**
+- **Login Staf Operasional:** **`http://127.0.0.1:8000/login`**
 
 ---
 
-## 👥 Daftar Akun Demo
+## 👥 Daftar Akun Demo (4 Role Operasional)
 
-Seeder telah menyiapkan akun demo untuk setiap peran dengan kredensial bawaan sebagai berikut:
+Seeder telah menyiapkan akun demo untuk setiap peran operasional dengan kredensial bawaan sebagai berikut:
 
 | Peran | Username | Password | Keterangan & Asosiasi | Aksen Warna UI |
 |---|---|---|---|---|
-| **Admin (Pemilik)** | `admin` | `admin123` | Pemilik usaha laundry (akses laporan finansial & master data) | **Indigo / Dark Slate** |
-| **Kasir** | `kasir` | `kasir123` | Staf penerimaan cucian, cetak nota, revisi, & serah pakaian | **Emerald / Hijau** |
+| **Admin (Pemilik)** | `admin` | `admin123` | Pemilik usaha laundry (laporan finansial, master data, kelola staf) | **Indigo / Dark Slate** |
+| **Kasir** | `kasir` | `kasir123` | Staf penerimaan cucian, cetak nota, pembayaran, & serah pakaian | **Emerald / Hijau** |
 | **Produksi** | `produksi` | `produksi123` | Petugas cuci, pengeringan, setrika, timbang aktual, & kerusakan | **Amber / Emas Hangat** |
 | **Pengantar** | `pengantar` | `pengantar123` | Kurir pengiriman pakaian bersih ke alamat pelanggan | **Sky / Biru Cerah** |
-| **Pelanggan** | `siti` | `siti123` | Pelanggan Siti Rahma (berhak bayar setelah ambil) | **Purple / Ungu** |
 
-> **Catatan:** Pada halaman login (`/login`), tersedia tombol **"Pilih Cepat Akun Demo"** untuk masuk ke tiap peran secara instan dengan satu klik.
+> **Catatan:** Role pelanggan tidak memerlukan akun login internal. Pelanggan dapat melacak status pesanan secara mandiri dan *real-time* langsung dari halaman utama web profile (*Public Order Tracking*) cukup dengan memasukkan nomor nota (misal `CW-YYYYMMDD-NNN`).
 
 ---
 
@@ -67,10 +67,11 @@ Seeder telah menyiapkan akun demo untuk setiap peran dengan kredensial bawaan se
 
 Aplikasi menerapkan otorisasi ketat di tingkat server (Middleware `role` dan `Policy`), bukan sekadar menyembunyikan menu pada tampilan Blade.
 
-| Fitur / Modul | Admin (Pemilik) | Kasir | Produksi | Pengantar | Pelanggan |
+| Fitur / Modul | Admin (Pemilik) | Kasir | Produksi | Pengantar | Publik / Pelanggan |
 |---|:---:|:---:|:---:|:---:|:---:|
+| **Web Profile & Lacak Status Cucian Mandiri** | ✔ | ✔ | ✔ | ✔ | ✔ (Tanpa Login) |
 | **Ringkasan Usaha** (Kas masuk, piutang, laporan kerusakan, omset per layanan) | ✔ | ❌ | ❌ | ❌ | ❌ |
-| **Kelola Pengguna** (CRUD akun dan penetapan role) | ✔ | ❌ | ❌ | ❌ | ❌ |
+| **Kelola Pengguna** (CRUD 4 akun staf dan penetapan role) | ✔ | ❌ | ❌ | ❌ | ❌ |
 | **Kelola Layanan, Tarif & Tahap Produksi** | ✔ | ❌ | ❌ | ❌ | ❌ |
 | **Kelola Master Voucher Diskon** | ✔ | ❌ | ❌ | ❌ | ❌ |
 | **Kelola Data Pelanggan** | ✔ | ✔ | ❌ | ❌ | ❌ |
@@ -79,7 +80,6 @@ Aplikasi menerapkan otorisasi ketat di tingkat server (Middleware `role` dan `Po
 | **Ubah Tahap Produksi Berurutan & Berat Aktual** | ✔ | ❌ | ✔ | ❌ | ❌ |
 | **Buat Laporan Kerusakan / Kehilangan (Kompensasi)** | ✔ | ✔ | ✔ | ❌ | ❌ |
 | **Kelola Kloter & Alur Pengantaran Kurir** | ✔ | ❌ | ❌ | ✔ | ❌ |
-| **Portal Pelacakan Pesanan & Status Milik Sendiri** | ❌ | ❌ | ❌ | ❌ | ✔ (Read-Only) |
 
 > 🔒 **Keamanan Data Pelanggan:** Jika role **Pelanggan** mencoba mengakses data transaksi milik pelanggan lain secara sengaja via URL, server otomatis menggagalkan akses dengan kode status **`403 Forbidden`**.
 

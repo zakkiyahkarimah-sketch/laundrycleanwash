@@ -15,6 +15,7 @@ use App\Http\Controllers\Kasir\PelangganController as KasirPelangganController;
 */
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::post('/lacak', [HomeController::class, 'lacak'])->name('lacak');
 
 // Autentikasi
 Route::middleware('guest')->group(function () {
@@ -83,12 +84,4 @@ Route::prefix('pengantar')->name('pengantar.')->middleware(['auth', 'role:Pengan
     Route::get('/tugas/{pengantaran}', [\App\Http\Controllers\Pengantar\PengantaranController::class, 'show'])->name('tugas.show');
     Route::post('/tugas/item/{item}/status', [\App\Http\Controllers\Pengantar\PengantaranController::class, 'updateStatusItem'])->name('tugas.item.status');
     Route::post('/tugas/item/{item}/jadwal-ulang', [\App\Http\Controllers\Pengantar\PengantaranController::class, 'jadwalkanUlang'])->name('tugas.item.jadwal-ulang');
-});
-
-// Role: Pelanggan
-Route::prefix('pelanggan')->name('pelanggan.')->middleware(['auth', 'role:Pelanggan'])->group(function () {
-    Route::get('/dashboard', [\App\Http\Controllers\Pelanggan\PortalController::class, 'dashboard'])->name('dashboard');
-    Route::get('/pesanan', [\App\Http\Controllers\Pelanggan\PortalController::class, 'pesanan'])->name('pesanan');
-    Route::get('/pesanan/{transaksi}', [\App\Http\Controllers\Pelanggan\PortalController::class, 'detailPesanan'])->name('pesanan.show');
-    Route::get('/vouchers', [\App\Http\Controllers\Pelanggan\PortalController::class, 'vouchers'])->name('vouchers');
 });

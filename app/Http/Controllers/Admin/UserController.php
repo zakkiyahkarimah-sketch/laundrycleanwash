@@ -45,8 +45,7 @@ class UserController extends Controller
             'nama' => 'required|string|max:100',
             'username' => 'required|string|max:50|unique:users,username',
             'password' => 'required|string|min:6',
-            'role' => 'required|in:Admin,Kasir,Produksi,Pengantar,Pelanggan',
-            'pelanggan_id' => 'nullable|exists:pelanggan,id',
+            'role' => 'required|in:Admin,Kasir,Produksi,Pengantar',
         ]);
 
         User::create([
@@ -54,11 +53,11 @@ class UserController extends Controller
             'username' => $request->username,
             'password' => Hash::make($request->password),
             'role' => $request->role,
-            'pelanggan_id' => $request->role === 'Pelanggan' ? $request->pelanggan_id : null,
+            'pelanggan_id' => null,
         ]);
 
         return redirect()->route('admin.users.index')
-            ->with('success', "Akun pengguna '{$request->username}' ({$request->role}) berhasil dibuat.");
+            ->with('success', "Akun staf '{$request->username}' ({$request->role}) berhasil dibuat.");
     }
 
     /**
@@ -70,15 +69,13 @@ class UserController extends Controller
             'nama' => 'required|string|max:100',
             'username' => 'required|string|max:50|unique:users,username,' . $user->id,
             'password' => 'nullable|string|min:6',
-            'role' => 'required|in:Admin,Kasir,Produksi,Pengantar,Pelanggan',
-            'pelanggan_id' => 'nullable|exists:pelanggan,id',
+            'role' => 'required|in:Admin,Kasir,Produksi,Pengantar',
         ]);
 
         $data = [
             'nama' => $request->nama,
             'username' => $request->username,
             'role' => $request->role,
-            'pelanggan_id' => $request->role === 'Pelanggan' ? $request->pelanggan_id : null,
         ];
 
         if ($request->filled('password')) {

@@ -66,9 +66,4 @@ class User extends Authenticatable
     {
         return $this->role === 'Pengantar';
     }
-
-    public function isPelanggan(): bool
-    {
-        return $this->role === 'Pelanggan';
-    }
 }

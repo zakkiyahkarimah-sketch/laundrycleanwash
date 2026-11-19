@@ -17,7 +17,7 @@ class MasterDataTest extends TestCase
 
     protected User $admin;
     protected User $kasir;
-    protected User $pelangganUser;
+    protected User $produksi;
 
     protected function setUp(): void
     {
@@ -28,7 +28,7 @@ class MasterDataTest extends TestCase
 
         $this->admin = User::where('username', 'admin')->first();
         $this->kasir = User::where('username', 'kasir')->first();
-        $this->pelangganUser = User::where('username', 'siti')->first();
+        $this->produksi = User::where('username', 'produksi')->first();
     }
 
     public function test_admin_can_view_pelanggan_list(): void
@@ -188,11 +188,11 @@ class MasterDataTest extends TestCase
         $jsonResponse->assertJsonFragment(['nama' => 'Siti Rahma']);
     }
 
-    public function test_pelanggan_cannot_access_master_data(): void
+    public function test_non_authorized_role_cannot_access_master_data(): void
     {
-        $this->actingAs($this->pelangganUser)->get(route('admin.pelanggan.index'))->assertStatus(403);
-        $this->actingAs($this->pelangganUser)->get(route('admin.layanan.index'))->assertStatus(403);
-        $this->actingAs($this->pelangganUser)->get(route('admin.vouchers.index'))->assertStatus(403);
-        $this->actingAs($this->pelangganUser)->get(route('kasir.pelanggan.index'))->assertStatus(403);
+        $this->actingAs($this->produksi)->get(route('admin.pelanggan.index'))->assertStatus(403);
+        $this->actingAs($this->produksi)->get(route('admin.layanan.index'))->assertStatus(403);
+        $this->actingAs($this->produksi)->get(route('admin.vouchers.index'))->assertStatus(403);
+        $this->actingAs($this->produksi)->get(route('kasir.pelanggan.index'))->assertStatus(403);
     }
 }

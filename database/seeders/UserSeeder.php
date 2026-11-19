@@ -64,13 +64,6 @@ class UserSeeder extends Seeder
                 'role' => 'Pengantar',
                 'pelanggan_id' => null,
             ],
-            [
-                'nama' => 'Siti Rahma',
-                'username' => 'siti',
-                'password' => Hash::make('siti123'),
-                'role' => 'Pelanggan',
-                'pelanggan_id' => $pelangganSiti->id,
-            ],
         ];
 
         foreach ($users as $userData) {

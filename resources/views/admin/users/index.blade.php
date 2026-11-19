@@ -31,7 +31,6 @@
                     <option value="Kasir" {{ request('role') === 'Kasir' ? 'selected' : '' }}>Kasir</option>
                     <option value="Produksi" {{ request('role') === 'Produksi' ? 'selected' : '' }}>Produksi</option>
                     <option value="Pengantar" {{ request('role') === 'Pengantar' ? 'selected' : '' }}>Pengantar</option>
-                    <option value="Pelanggan" {{ request('role') === 'Pelanggan' ? 'selected' : '' }}>Pelanggan</option>
                 </select>
 
                 <button type="submit" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-medium text-xs rounded-lg transition shadow-sm">
@@ -135,21 +134,11 @@
             </div>
             <div>
                 <label class="block text-xs font-semibold text-slate-700 mb-1">Role / Peran</label>
-                <select name="role" id="selectRoleTambah" onchange="togglePelangganSelect('Tambah')" required class="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs focus:ring-2 focus:ring-indigo-500">
+                <select name="role" id="selectRoleTambah" required class="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs focus:ring-2 focus:ring-indigo-500">
                     <option value="Admin">Admin (Pemilik)</option>
                     <option value="Kasir">Kasir</option>
                     <option value="Produksi">Produksi</option>
                     <option value="Pengantar">Pengantar</option>
-                    <option value="Pelanggan">Pelanggan</option>
-                </select>
-            </div>
-            <div id="pelangganFieldTambah" class="hidden">
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Tautkan ke Pelanggan</label>
-                <select name="pelanggan_id" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs">
-                    <option value="">-- Pilih Pelanggan --</option>
-                    @foreach($pelangganList as $p)
-                        <option value="{{ $p->id }}">{{ $p->nama }} ({{ $p->no_telepon }})</option>
-                    @endforeach
                 </select>
             </div>
 
@@ -182,21 +171,11 @@
             </div>
             <div>
                 <label class="block text-xs font-semibold text-slate-700 mb-1">Role / Peran</label>
-                <select name="role" id="editRole" onchange="togglePelangganSelect('Edit')" required class="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs focus:ring-2 focus:ring-indigo-500">
+                <select name="role" id="editRole" required class="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs focus:ring-2 focus:ring-indigo-500">
                     <option value="Admin">Admin (Pemilik)</option>
                     <option value="Kasir">Kasir</option>
                     <option value="Produksi">Produksi</option>
                     <option value="Pengantar">Pengantar</option>
-                    <option value="Pelanggan">Pelanggan</option>
-                </select>
-            </div>
-            <div id="pelangganFieldEdit" class="hidden">
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Tautkan ke Pelanggan</label>
-                <select name="pelanggan_id" id="editPelangganId" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs">
-                    <option value="">-- Pilih Pelanggan --</option>
-                    @foreach($pelangganList as $p)
-                        <option value="{{ $p->id }}">{{ $p->nama }} ({{ $p->no_telepon }})</option>
-                    @endforeach
                 </select>
             </div>
 
@@ -209,16 +188,6 @@
 </div>
 
 <script>
-function togglePelangganSelect(type) {
-    const role = document.getElementById(type === 'Tambah' ? 'selectRoleTambah' : 'editRole').value;
-    const field = document.getElementById(type === 'Tambah' ? 'pelangganFieldTambah' : 'pelangganFieldEdit');
-    if (role === 'Pelanggan') {
-        field.classList.remove('hidden');
-    } else {
-        field.classList.add('hidden');
-    }
-}
-
 function openTambahUserModal() {
     document.getElementById('modalTambahUser').classList.remove('hidden');
 }
@@ -227,13 +196,11 @@ function closeTambahUserModal() {
     document.getElementById('modalTambahUser').classList.add('hidden');
 }
 
-function openEditUserModal(id, nama, username, role, pelangganId) {
+function openEditUserModal(id, nama, username, role) {
     document.getElementById('formEditUser').action = `/admin/users/${id}`;
     document.getElementById('editNama').value = nama;
     document.getElementById('editUsername').value = username;
     document.getElementById('editRole').value = role;
-    document.getElementById('editPelangganId').value = pelangganId || '';
-    togglePelangganSelect('Edit');
     document.getElementById('modalEditUser').classList.remove('hidden');
 }
 

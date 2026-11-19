@@ -62,8 +62,7 @@ class AuthController extends Controller
             'Kasir' => redirect()->route('kasir.transaksi.index'),
             'Produksi' => redirect()->route('produksi.antrean'),
             'Pengantar' => redirect()->route('pengantar.tugas.index'),
-            'Pelanggan' => redirect()->route('pelanggan.dashboard'),
-            default => redirect()->route('login'),
+            default => redirect()->route('home'),
         };
     }
 }

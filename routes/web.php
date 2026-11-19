@@ -80,13 +80,12 @@ Route::prefix('produksi')->name('produksi.')->middleware(['auth', 'role:Produksi
 
 // Role: Pengantar & Admin
 Route::prefix('pengantar')->name('pengantar.')->middleware(['auth', 'role:Pengantar,Admin'])->group(function () {
-    Route::get('/tugas', function () {
-        return view('pengantar.tugas.index');
-    })->name('tugas.index');
-
-    Route::get('/tugas/create', function () {
-        return view('pengantar.tugas.index');
-    })->name('tugas.create');
+    Route::get('/tugas', [\App\Http\Controllers\Pengantar\PengantaranController::class, 'index'])->name('tugas.index');
+    Route::get('/tugas/create', [\App\Http\Controllers\Pengantar\PengantaranController::class, 'create'])->name('tugas.create');
+    Route::post('/tugas', [\App\Http\Controllers\Pengantar\PengantaranController::class, 'store'])->name('tugas.store');
+    Route::get('/tugas/{pengantaran}', [\App\Http\Controllers\Pengantar\PengantaranController::class, 'show'])->name('tugas.show');
+    Route::post('/tugas/item/{item}/status', [\App\Http\Controllers\Pengantar\PengantaranController::class, 'updateStatusItem'])->name('tugas.item.status');
+    Route::post('/tugas/item/{item}/jadwal-ulang', [\App\Http\Controllers\Pengantar\PengantaranController::class, 'jadwalkanUlang'])->name('tugas.item.jadwal-ulang');
 });
 
 // Role: Pelanggan

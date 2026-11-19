@@ -6,136 +6,207 @@
     <title>@yield('title', 'Admin Dashboard') - CleanWash Laundry</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        brand: {
-                            50: '#eef2ff',
-                            100: '#e0e7ff',
-                            500: '#6366f1',
-                            600: '#4f46e5',
-                            700: '#4338ca',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .font-serif-title { font-family: 'Playfair Display', serif; }
+        .bg-cozy-linen { background-color: #F5F0E8; }
+        .bg-card-cozy { background-color: #FDFCFA; }
+        .border-cozy { border-color: #E8E1D5; }
+        .shadow-cozy { box-shadow: 0 4px 20px -2px rgba(45, 35, 20, 0.05); }
+    </style>
 </head>
-<body class="bg-slate-100 text-slate-800 font-sans antialiased flex h-screen overflow-hidden">
-    <!-- Sidebar -->
-    <aside class="w-64 bg-slate-900 text-slate-200 flex flex-col flex-shrink-0 z-20 shadow-xl no-print">
-        <div class="h-16 flex items-center justify-between px-6 bg-slate-950 border-b border-slate-800">
-            <div class="flex items-center space-x-3">
-                <span class="w-9 h-9 rounded-lg bg-indigo-600 flex items-center justify-center font-bold text-white shadow-md shadow-indigo-500/30">CW</span>
-                <div>
-                    <h1 class="font-bold text-white tracking-wide leading-tight">CleanWash</h1>
-                    <span class="text-xs text-indigo-400 font-medium">Admin & Pemilik</span>
-                </div>
+<body class="bg-cozy-linen text-slate-800 antialiased flex h-screen overflow-hidden">
+
+    <!-- SIDEBAR ADMIN (Bento Cozy Style - Deep Indigo & Slate) -->
+    <aside class="w-64 bg-[#1E2538] text-slate-200 flex flex-col flex-shrink-0 z-20 shadow-2xl no-print border-r border-[#2D3748]/50">
+        <!-- Top Board Badge (Mirip Wooden Board di Gambar Referensi) -->
+        <div class="p-4 pt-5">
+            <div class="relative bg-gradient-to-b from-[#2E374D] to-[#1E2538] border-2 border-[#4A5568]/60 rounded-2xl p-3 text-center shadow-md">
+                <!-- Rivet / Nail Dots -->
+                <div class="absolute top-1.5 left-2 w-1.5 h-1.5 rounded-full bg-[#CBD5E1]/50 border border-black/30"></div>
+                <div class="absolute top-1.5 right-2 w-1.5 h-1.5 rounded-full bg-[#CBD5E1]/50 border border-black/30"></div>
+                <div class="absolute bottom-1.5 left-2 w-1.5 h-1.5 rounded-full bg-[#CBD5E1]/50 border border-black/30"></div>
+                <div class="absolute bottom-1.5 right-2 w-1.5 h-1.5 rounded-full bg-[#CBD5E1]/50 border border-black/30"></div>
+
+                <span class="text-[9px] uppercase tracking-widest text-indigo-300 font-bold block mb-0.5">Welcome to</span>
+                <h1 class="text-lg font-black tracking-wide text-white leading-tight font-serif-title">CleanWash</h1>
+                <span class="text-[10px] px-2 py-0.5 bg-indigo-500/20 text-indigo-300 rounded-full font-semibold border border-indigo-400/20 inline-block mt-1">
+                    Executive Owner
+                </span>
             </div>
         </div>
 
-        <nav class="flex-1 px-4 py-4 space-y-1 overflow-y-auto text-sm">
-            <div class="px-3 py-2 text-xs font-semibold text-slate-400 uppercase tracking-wider">Manajemen Utama</div>
-            <a href="{{ route('admin.dashboard') }}" class="flex items-center px-3 py-2.5 rounded-lg {{ request()->routeIs('admin.dashboard') ? 'bg-indigo-600 text-white font-medium shadow-sm' : 'hover:bg-slate-800 text-slate-300' }}">
-                <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
-                Ringkasan Usaha
-            </a>
-            <a href="{{ route('admin.users.index') }}" class="flex items-center px-3 py-2.5 rounded-lg {{ request()->routeIs('admin.users.*') ? 'bg-indigo-600 text-white font-medium shadow-sm' : 'hover:bg-slate-800 text-slate-300' }}">
-                <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
-                Kelola Pengguna
-            </a>
-            <a href="{{ route('admin.layanan.index') }}" class="flex items-center px-3 py-2.5 rounded-lg {{ request()->routeIs('admin.layanan.*') ? 'bg-indigo-600 text-white font-medium shadow-sm' : 'hover:bg-slate-800 text-slate-300' }}">
-                <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
-                Layanan, Tarif & Tahap
-            </a>
-            <a href="{{ route('admin.vouchers.index') }}" class="flex items-center px-3 py-2.5 rounded-lg {{ request()->routeIs('admin.vouchers.*') ? 'bg-indigo-600 text-white font-medium shadow-sm' : 'hover:bg-slate-800 text-slate-300' }}">
-                <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 5v2m0 4v2m0 4v2M5 5a2 2 0 00-2 2v3a2 2 0 110 4v3a2 2 0 002 2h14a2 2 0 002-2v-3a2 2 0 110-4V7a2 2 0 00-2-2H5z"/></svg>
-                Kelola Voucher
-            </a>
-            <a href="{{ route('admin.pelanggan.index') }}" class="flex items-center px-3 py-2.5 rounded-lg {{ request()->routeIs('admin.pelanggan.*') ? 'bg-indigo-600 text-white font-medium shadow-sm' : 'hover:bg-slate-800 text-slate-300' }}">
-                <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
-                Data Pelanggan
+        <!-- Navigation Menu (Pill buttons seperti di gambar) -->
+        <nav class="flex-1 px-3 py-2 space-y-1.5 overflow-y-auto text-xs">
+            <div class="px-3 pt-1 pb-1 text-[10px] font-extrabold text-slate-400 uppercase tracking-widest">Menu Utama</div>
+
+            <!-- Ringkasan Usaha -->
+            <a href="{{ route('admin.dashboard') }}"
+               class="flex items-center px-4 py-2.5 rounded-full transition {{ request()->routeIs('admin.dashboard') ? 'bg-[#FDFCFA] text-[#1E2538] font-bold shadow-md' : 'text-slate-300 hover:bg-white/10 hover:text-white' }}">
+                <span class="text-base mr-3 {{ request()->routeIs('admin.dashboard') ? 'text-indigo-600' : 'text-slate-400' }}">🏡</span>
+                <span>Ringkasan Usaha</span>
             </a>
 
-            <div class="pt-4 px-3 py-2 text-xs font-semibold text-slate-400 uppercase tracking-wider">Akses Operasional</div>
-            <a href="{{ route('kasir.transaksi.index') }}" class="flex items-center px-3 py-2.5 rounded-lg hover:bg-slate-800 text-slate-300">
-                <svg class="w-5 h-5 mr-3 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
-                Transaksi & Kasir
+            <!-- Kelola Pengguna -->
+            <a href="{{ route('admin.users.index') }}"
+               class="flex items-center px-4 py-2.5 rounded-full transition {{ request()->routeIs('admin.users.*') ? 'bg-[#FDFCFA] text-[#1E2538] font-bold shadow-md' : 'text-slate-300 hover:bg-white/10 hover:text-white' }}">
+                <span class="text-base mr-3 {{ request()->routeIs('admin.users.*') ? 'text-indigo-600' : 'text-slate-400' }}">👥</span>
+                <span>Kelola Pengguna</span>
             </a>
-            <a href="{{ route('produksi.antrean') }}" class="flex items-center px-3 py-2.5 rounded-lg hover:bg-slate-800 text-slate-300">
-                <svg class="w-5 h-5 mr-3 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
-                Antrean Produksi
+
+            <!-- Layanan, Tarif & Tahap -->
+            <a href="{{ route('admin.layanan.index') }}"
+               class="flex items-center px-4 py-2.5 rounded-full transition {{ request()->routeIs('admin.layanan.*') ? 'bg-[#FDFCFA] text-[#1E2538] font-bold shadow-md' : 'text-slate-300 hover:bg-white/10 hover:text-white' }}">
+                <span class="text-base mr-3 {{ request()->routeIs('admin.layanan.*') ? 'text-indigo-600' : 'text-slate-400' }}">🧺</span>
+                <span>Layanan & Tarif</span>
             </a>
-            <a href="{{ route('pengantar.tugas.index') }}" class="flex items-center px-3 py-2.5 rounded-lg hover:bg-slate-800 text-slate-300">
-                <svg class="w-5 h-5 mr-3 text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0"/></svg>
-                Pengantaran
+
+            <!-- Kelola Voucher -->
+            <a href="{{ route('admin.vouchers.index') }}"
+               class="flex items-center px-4 py-2.5 rounded-full transition {{ request()->routeIs('admin.vouchers.*') ? 'bg-[#FDFCFA] text-[#1E2538] font-bold shadow-md' : 'text-slate-300 hover:bg-white/10 hover:text-white' }}">
+                <span class="text-base mr-3 {{ request()->routeIs('admin.vouchers.*') ? 'text-indigo-600' : 'text-slate-400' }}">🎟️</span>
+                <span>Kelola Voucher</span>
+            </a>
+
+            <!-- Data Pelanggan -->
+            <a href="{{ route('admin.pelanggan.index') }}"
+               class="flex items-center px-4 py-2.5 rounded-full transition {{ request()->routeIs('admin.pelanggan.*') ? 'bg-[#FDFCFA] text-[#1E2538] font-bold shadow-md' : 'text-slate-300 hover:bg-white/10 hover:text-white' }}">
+                <span class="text-base mr-3 {{ request()->routeIs('admin.pelanggan.*') ? 'text-indigo-600' : 'text-slate-400' }}">📋</span>
+                <span>Data Pelanggan</span>
+            </a>
+
+            <div class="px-3 pt-3 pb-1 text-[10px] font-extrabold text-slate-400 uppercase tracking-widest">Akses Operasional</div>
+
+            <a href="{{ route('kasir.transaksi.index') }}"
+               class="flex items-center px-4 py-2 rounded-full text-slate-300 hover:bg-white/10 hover:text-white transition">
+                <span class="text-base mr-3 text-emerald-400">💵</span>
+                <span>Kasir & Transaksi</span>
+            </a>
+
+            <a href="{{ route('produksi.antrean') }}"
+               class="flex items-center px-4 py-2 rounded-full text-slate-300 hover:bg-white/10 hover:text-white transition">
+                <span class="text-base mr-3 text-amber-400">⚙️</span>
+                <span>Antrean Produksi</span>
+            </a>
+
+            <a href="{{ route('pengantar.tugas.index') }}"
+               class="flex items-center px-4 py-2 rounded-full text-slate-300 hover:bg-white/10 hover:text-white transition">
+                <span class="text-base mr-3 text-sky-400">🚚</span>
+                <span>Pengantaran Kurir</span>
             </a>
         </nav>
 
-        <div class="p-4 border-t border-slate-800 bg-slate-950 flex items-center justify-between">
-            <div class="flex items-center space-x-3 overflow-hidden">
-                <div class="w-8 h-8 rounded-full bg-indigo-700 flex items-center justify-center font-bold text-white text-xs">
-                    {{ substr(Auth::user()->nama ?? 'A', 0, 1) }}
+        <!-- Bottom Widget: Mascot & Tips Hari Ini (Mirip Mascot Tom Nook & "Dagens tips" di Gambar) -->
+        <div class="p-3.5 pt-1">
+            <div class="bg-[#2A344A]/80 border border-[#4A5568]/50 rounded-2xl p-3 text-[11px] text-slate-300 relative shadow-sm">
+                <div class="flex items-center space-x-2 mb-1.5">
+                    <span class="w-6 h-6 rounded-full bg-indigo-500/30 flex items-center justify-center text-xs">💡</span>
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-indigo-300">Tips Pemilik</span>
                 </div>
-                <div class="truncate">
-                    <p class="text-xs font-semibold text-white truncate">{{ Auth::user()->nama ?? 'Admin' }}</p>
-                    <p class="text-xs text-indigo-400 truncate">@<span>{{ Auth::user()->username ?? 'admin' }}</span></p>
-                </div>
+                <p class="text-[10px] text-slate-300 leading-relaxed">
+                    Periksa piutang tertunda tiap sore untuk menjaga kelancaran arus kas laundry!
+                </p>
             </div>
-            <form action="{{ route('logout') }}" method="POST">
-                @csrf
-                <button type="submit" title="Keluar" class="p-1.5 rounded-lg text-slate-400 hover:text-red-400 hover:bg-slate-800 transition">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
-                </button>
-            </form>
+
+            <!-- Profile & Logout Bar -->
+            <div class="mt-2.5 pt-2.5 border-t border-slate-700/60 flex items-center justify-between">
+                <div class="flex items-center space-x-2 overflow-hidden">
+                    <div class="w-7 h-7 rounded-full bg-indigo-600 flex items-center justify-center font-bold text-white text-xs shadow-sm">
+                        {{ substr(Auth::user()->nama ?? 'A', 0, 1) }}
+                    </div>
+                    <div class="truncate">
+                        <p class="text-xs font-bold text-white truncate leading-none">{{ Auth::user()->nama ?? 'Admin' }}</p>
+                        <span class="text-[9px] text-indigo-400">Administrator</span>
+                    </div>
+                </div>
+                <form action="{{ route('logout') }}" method="POST">
+                    @csrf
+                    <button type="submit" title="Keluar" class="p-1.5 rounded-xl text-slate-400 hover:text-rose-400 hover:bg-white/10 transition">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+                    </button>
+                </form>
+            </div>
         </div>
     </aside>
 
-    <!-- Main Content Area -->
-    <div class="flex-1 flex flex-col h-full overflow-hidden">
-        <header class="h-16 bg-white border-b border-slate-200 px-6 flex items-center justify-between no-print shadow-sm">
-            <div class="flex items-center space-x-3">
-                <h2 class="text-lg font-bold text-slate-800">@yield('page_title', 'Dashboard')</h2>
-                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-indigo-100 text-indigo-800 border border-indigo-200">
-                    Mode Admin
+    <!-- MAIN CONTENT AREA -->
+    <div class="flex-1 flex flex-col h-full overflow-hidden bg-cozy-linen">
+
+        <!-- SCENIC PANORAMIC HEADER (Sesuai Gambar Referensi: Welcome Banner + Date, Shift, Time & Avatar) -->
+        <header class="bg-gradient-to-r from-[#1E2538] via-[#2A344A] to-[#3B4252] text-white px-8 py-5 border-b border-[#E8E1D5] shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4 no-print relative overflow-hidden">
+            <!-- Subtle Scenic Overlay Pattern -->
+            <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px] pointer-events-none"></div>
+
+            <div class="relative z-10 flex items-center space-x-4">
+                <span class="w-10 h-10 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center text-xl shadow-inner">
+                    ✨
                 </span>
+                <div>
+                    <div class="flex items-center space-x-2 mb-0.5">
+                        <span class="text-[10px] font-extrabold uppercase tracking-widest text-indigo-300">
+                            @yield('page_title', 'Ringkasan Usaha')
+                        </span>
+                    </div>
+                    <h2 class="text-xl sm:text-2xl font-black font-serif-title text-white tracking-wide leading-tight">
+                        Selamat Datang Kembali, {{ Auth::user()->nama ?? 'Pemilik' }}!
+                    </h2>
+                    <p class="text-xs text-indigo-200 mt-0.5">
+                        Berikut adalah ringkasan operasional CleanWash hari ini 🧺
+                    </p>
+                </div>
             </div>
-            <div class="flex items-center space-x-4 text-sm text-slate-600">
-                <span class="hidden sm:inline">{{ now()->translatedFormat('l, d F Y') }}</span>
+
+            <!-- Right Info Pills: Date, Shift, Clock & Avatar Circle (Persis Gambar) -->
+            <div class="relative z-10 flex flex-wrap items-center gap-2 text-xs font-semibold">
+                <div class="flex items-center px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-slate-200">
+                    <span class="mr-1.5">📅</span>
+                    <span>{{ now()->translatedFormat('d M Y') }}</span>
+                </div>
+                <div class="flex items-center px-3.5 py-1.5 rounded-full bg-emerald-500/20 backdrop-blur-md border border-emerald-400/30 text-emerald-300">
+                    <span class="mr-1.5">☀️</span>
+                    <span>Shift Aktif</span>
+                </div>
+                <div class="flex items-center px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-slate-200">
+                    <span class="mr-1.5">🕒</span>
+                    <span>{{ now()->format('H:i') }} WIB</span>
+                </div>
+                <div class="w-9 h-9 rounded-full bg-gradient-to-tr from-indigo-500 to-sky-400 p-0.5 shadow-md">
+                    <div class="w-full h-full rounded-full bg-[#1E2538] flex items-center justify-center text-xs font-bold text-white">
+                        👤
+                    </div>
+                </div>
             </div>
         </header>
 
-        <main class="flex-1 overflow-y-auto p-6">
+        <!-- Dynamic Body Content -->
+        <main class="flex-1 overflow-y-auto p-6 md:p-8 space-y-6">
+            <!-- Flash Message Alerts -->
             @if(session('success'))
-                <div class="mb-4 bg-emerald-50 border-l-4 border-emerald-500 p-4 rounded-r-lg shadow-sm flex items-start">
-                    <svg class="w-5 h-5 text-emerald-500 mr-3 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
-                    <p class="text-sm text-emerald-800 font-medium">{{ session('success') }}</p>
+                <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold flex items-center justify-between shadow-sm">
+                    <div class="flex items-center space-x-2">
+                        <span class="text-base">✅</span>
+                        <span>{{ session('success') }}</span>
+                    </div>
+                    <button onclick="this.parentElement.remove()" class="text-emerald-600 hover:text-emerald-900">&times;</button>
                 </div>
             @endif
 
             @if(session('error'))
-                <div class="mb-4 bg-red-50 border-l-4 border-red-500 p-4 rounded-r-lg shadow-sm flex items-start">
-                    <svg class="w-5 h-5 text-red-500 mr-3 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                    <p class="text-sm text-red-800 font-medium">{{ session('error') }}</p>
-                </div>
-            @endif
-
-            @if($errors->any())
-                <div class="mb-4 bg-red-50 border-l-4 border-red-500 p-4 rounded-r-lg shadow-sm">
-                    <p class="text-sm font-semibold text-red-800 mb-1">Perhatikan kesalahan berikut:</p>
-                    <ul class="list-disc list-inside text-xs text-red-700 space-y-0.5">
-                        @foreach($errors->all() as $err)
-                            <li>{{ $err }}</li>
-                        @endforeach
-                    </ul>
+                <div class="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-800 text-xs font-semibold flex items-center justify-between shadow-sm">
+                    <div class="flex items-center space-x-2">
+                        <span class="text-base">⚠️</span>
+                        <span>{{ session('error') }}</span>
+                    </div>
+                    <button onclick="this.parentElement.remove()" class="text-rose-600 hover:text-rose-900">&times;</button>
                 </div>
             @endif
 
             @yield('content')
         </main>
     </div>
+
 </body>
 </html>

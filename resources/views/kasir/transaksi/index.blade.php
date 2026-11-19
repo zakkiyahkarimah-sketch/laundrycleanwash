@@ -5,40 +5,74 @@
 
 @section('content')
 <div class="space-y-6">
+
+    <!-- 3 Quick Bento Stats for Kasir -->
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="bg-card-cozy p-4 rounded-3xl border border-cozy shadow-cozy flex items-center justify-between">
+            <div>
+                <p class="text-[10px] font-extrabold text-slate-400 uppercase tracking-wider">Total Nota Terdaftar</p>
+                <p class="text-2xl font-black text-slate-800 font-serif-title mt-1">{{ $transaksi->total() }} Nota</p>
+            </div>
+            <div class="w-11 h-11 rounded-2xl bg-emerald-50 border border-emerald-200/50 text-emerald-600 flex items-center justify-center text-xl shadow-sm">
+                🧾
+            </div>
+        </div>
+
+        <div class="bg-card-cozy p-4 rounded-3xl border border-cozy shadow-cozy flex items-center justify-between">
+            <div>
+                <p class="text-[10px] font-extrabold text-emerald-600 uppercase tracking-wider">Transaksi Baru</p>
+                <p class="text-xs font-semibold text-slate-600 mt-1">Input item pakaian dinamis & tarif</p>
+            </div>
+            <a href="{{ route('kasir.transaksi.create') }}" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-full shadow-sm transition">
+                + Buat Nota 🍃
+            </a>
+        </div>
+
+        <div class="bg-card-cozy p-4 rounded-3xl border border-cozy shadow-cozy flex items-center justify-between">
+            <div>
+                <p class="text-[10px] font-extrabold text-slate-400 uppercase tracking-wider">SOP Penyerahan</p>
+                <p class="text-xs text-slate-600 mt-1">Cucian <strong class="text-emerald-700">Selesai</strong> & <strong class="text-emerald-700">Lunas</strong></p>
+            </div>
+            <div class="w-11 h-11 rounded-2xl bg-emerald-50 border border-emerald-200/50 text-emerald-600 flex items-center justify-center text-xl shadow-sm">
+                🧺
+            </div>
+        </div>
+    </div>
+
     <!-- Filter & Action Bar -->
-    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+    <div class="bg-card-cozy p-4 rounded-3xl border border-cozy shadow-cozy flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <form method="GET" action="{{ route('kasir.transaksi.index') }}" class="flex flex-wrap items-center gap-2">
             <input type="text" name="search" value="{{ request('search') }}" placeholder="Cari No. Nota, Pelanggan..."
-                   class="px-4 py-2 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-emerald-500 w-56">
+                   class="px-4 py-2 border border-cozy rounded-full text-xs focus:ring-2 focus:ring-emerald-500 w-56 bg-[#F8F5EE]">
 
-            <select name="status_transaksi" onchange="this.form.submit()" class="px-3 py-2 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-emerald-500">
+            <select name="status_transaksi" onchange="this.form.submit()" class="px-3 py-2 border border-cozy rounded-full text-xs focus:ring-2 focus:ring-emerald-500 bg-[#F8F5EE]">
                 <option value="">Semua Tahap</option>
                 @foreach(['Diterima', 'Dicuci', 'Dikeringkan', 'Disetrika', 'Selesai', 'Sudah Diambil', 'Dibatalkan'] as $st)
                     <option value="{{ $st }}" {{ request('status_transaksi') === $st ? 'selected' : '' }}>{{ $st }}</option>
                 @endforeach
             </select>
 
-            <select name="status_pembayaran" onchange="this.form.submit()" class="px-3 py-2 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-emerald-500">
+            <select name="status_pembayaran" onchange="this.form.submit()" class="px-3 py-2 border border-cozy rounded-full text-xs focus:ring-2 focus:ring-emerald-500 bg-[#F8F5EE]">
                 <option value="">Semua Pembayaran</option>
                 <option value="Belum Lunas" {{ request('status_pembayaran') === 'Belum Lunas' ? 'selected' : '' }}>Belum Lunas</option>
                 <option value="Lunas" {{ request('status_pembayaran') === 'Lunas' ? 'selected' : '' }}>Lunas</option>
                 <option value="Tertunda" {{ request('status_pembayaran') === 'Tertunda' ? 'selected' : '' }}>Tertunda</option>
             </select>
 
-            <button type="submit" class="px-4 py-2 bg-emerald-800 hover:bg-emerald-900 text-white text-sm font-semibold rounded-lg transition">Filter</button>
+            <button type="submit" class="px-5 py-2 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold rounded-full transition shadow-sm">Filter</button>
             @if(request()->hasAny(['search', 'status_transaksi', 'status_pembayaran']))
-                <a href="{{ route('kasir.transaksi.index') }}" class="px-3 py-2 text-slate-500 hover:text-slate-700 text-sm">Reset</a>
+                <a href="{{ route('kasir.transaksi.index') }}" class="px-3 py-2 text-slate-500 hover:text-slate-700 text-xs font-semibold">Reset</a>
             @endif
         </form>
 
-        <a href="{{ route('kasir.transaksi.create') }}" class="inline-flex items-center px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold rounded-lg shadow-sm transition">
+        <a href="{{ route('kasir.transaksi.create') }}" class="inline-flex items-center px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-full shadow-sm transition">
             <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
             Buat Transaksi Baru
         </a>
     </div>
 
     <!-- Table -->
-    <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+    <div class="bg-card-cozy rounded-3xl border border-cozy shadow-cozy overflow-hidden">
         <table class="min-w-full divide-y divide-slate-200 text-sm">
             <thead class="bg-slate-50 text-slate-600 font-semibold text-xs uppercase tracking-wider">
                 <tr>

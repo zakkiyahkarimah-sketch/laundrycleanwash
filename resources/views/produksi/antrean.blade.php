@@ -5,49 +5,49 @@
 
 @section('content')
 <div class="space-y-6">
-    <!-- Filter Status Cards -->
+    <!-- Filter Status Cards (Bento Style) -->
     <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-        <a href="{{ route('produksi.antrean') }}" class="p-3 bg-white rounded-xl border {{ !request('status') ? 'border-amber-500 ring-2 ring-amber-500/20 shadow-sm' : 'border-slate-200 hover:border-amber-300' }} transition">
-            <p class="text-xs text-slate-500 font-medium">Semua Aktif</p>
-            <p class="text-xl font-bold text-slate-800 mt-1">{{ $counts['total_aktif'] }}</p>
+        <a href="{{ route('produksi.antrean') }}" class="p-3.5 bg-card-cozy rounded-2xl border {{ !request('status') ? 'border-amber-600 ring-2 ring-amber-500/20 shadow-md font-bold' : 'border-cozy hover:border-amber-400' }} shadow-cozy transition">
+            <p class="text-[10px] text-slate-500 font-extrabold uppercase tracking-wider">Semua Aktif</p>
+            <p class="text-xl font-black text-slate-800 font-serif-title mt-1">{{ $counts['total_aktif'] }}</p>
         </a>
-        <a href="{{ route('produksi.antrean', ['status' => 'Diterima']) }}" class="p-3 bg-white rounded-xl border {{ request('status') === 'Diterima' ? 'border-blue-500 ring-2 ring-blue-500/20 shadow-sm' : 'border-slate-200 hover:border-blue-300' }} transition">
-            <p class="text-xs text-blue-600 font-medium">1. Diterima</p>
-            <p class="text-xl font-bold text-slate-800 mt-1">{{ $counts['diterima'] }}</p>
+        <a href="{{ route('produksi.antrean', ['status' => 'Diterima']) }}" class="p-3.5 bg-card-cozy rounded-2xl border {{ request('status') === 'Diterima' ? 'border-blue-500 ring-2 ring-blue-500/20 shadow-md font-bold' : 'border-cozy hover:border-blue-400' }} shadow-cozy transition">
+            <p class="text-[10px] text-blue-600 font-extrabold uppercase tracking-wider">1. Diterima</p>
+            <p class="text-xl font-black text-slate-800 font-serif-title mt-1">{{ $counts['diterima'] }}</p>
         </a>
-        <a href="{{ route('produksi.antrean', ['status' => 'Dicuci']) }}" class="p-3 bg-white rounded-xl border {{ request('status') === 'Dicuci' ? 'border-cyan-500 ring-2 ring-cyan-500/20 shadow-sm' : 'border-slate-200 hover:border-cyan-300' }} transition">
-            <p class="text-xs text-cyan-600 font-medium">2. Dicuci</p>
-            <p class="text-xl font-bold text-slate-800 mt-1">{{ $counts['dicuci'] }}</p>
+        <a href="{{ route('produksi.antrean', ['status' => 'Dicuci']) }}" class="p-3.5 bg-card-cozy rounded-2xl border {{ request('status') === 'Dicuci' ? 'border-cyan-500 ring-2 ring-cyan-500/20 shadow-md font-bold' : 'border-cozy hover:border-cyan-400' }} shadow-cozy transition">
+            <p class="text-[10px] text-cyan-600 font-extrabold uppercase tracking-wider">2. Dicuci</p>
+            <p class="text-xl font-black text-slate-800 font-serif-title mt-1">{{ $counts['dicuci'] }}</p>
         </a>
-        <a href="{{ route('produksi.antrean', ['status' => 'Dikeringkan']) }}" class="p-3 bg-white rounded-xl border {{ request('status') === 'Dikeringkan' ? 'border-amber-500 ring-2 ring-amber-500/20 shadow-sm' : 'border-slate-200 hover:border-amber-300' }} transition">
-            <p class="text-xs text-amber-600 font-medium">3. Dikeringkan</p>
-            <p class="text-xl font-bold text-slate-800 mt-1">{{ $counts['dikeringkan'] }}</p>
+        <a href="{{ route('produksi.antrean', ['status' => 'Dikeringkan']) }}" class="p-3.5 bg-card-cozy rounded-2xl border {{ request('status') === 'Dikeringkan' ? 'border-amber-500 ring-2 ring-amber-500/20 shadow-md font-bold' : 'border-cozy hover:border-amber-400' }} shadow-cozy transition">
+            <p class="text-[10px] text-amber-600 font-extrabold uppercase tracking-wider">3. Keringkan</p>
+            <p class="text-xl font-black text-slate-800 font-serif-title mt-1">{{ $counts['dikeringkan'] }}</p>
         </a>
-        <a href="{{ route('produksi.antrean', ['status' => 'Disetrika']) }}" class="p-3 bg-white rounded-xl border {{ request('status') === 'Disetrika' ? 'border-purple-500 ring-2 ring-purple-500/20 shadow-sm' : 'border-slate-200 hover:border-purple-300' }} transition">
-            <p class="text-xs text-purple-600 font-medium">4. Disetrika</p>
-            <p class="text-xl font-bold text-slate-800 mt-1">{{ $counts['disetrika'] }}</p>
+        <a href="{{ route('produksi.antrean', ['status' => 'Disetrika']) }}" class="p-3.5 bg-card-cozy rounded-2xl border {{ request('status') === 'Disetrika' ? 'border-purple-500 ring-2 ring-purple-500/20 shadow-md font-bold' : 'border-cozy hover:border-purple-400' }} shadow-cozy transition">
+            <p class="text-[10px] text-purple-600 font-extrabold uppercase tracking-wider">4. Setrika</p>
+            <p class="text-xl font-black text-slate-800 font-serif-title mt-1">{{ $counts['disetrika'] }}</p>
         </a>
-        <a href="{{ route('produksi.antrean', ['status' => 'Selesai']) }}" class="p-3 bg-white rounded-xl border {{ request('status') === 'Selesai' ? 'border-emerald-500 ring-2 ring-emerald-500/20 shadow-sm' : 'border-slate-200 hover:border-emerald-300' }} transition">
-            <p class="text-xs text-emerald-600 font-medium">5. Selesai</p>
-            <p class="text-xl font-bold text-slate-800 mt-1">{{ $counts['selesai'] }}</p>
+        <a href="{{ route('produksi.antrean', ['status' => 'Selesai']) }}" class="p-3.5 bg-card-cozy rounded-2xl border {{ request('status') === 'Selesai' ? 'border-emerald-500 ring-2 ring-emerald-500/20 shadow-md font-bold' : 'border-cozy hover:border-emerald-400' }} shadow-cozy transition">
+            <p class="text-[10px] text-emerald-600 font-extrabold uppercase tracking-wider">5. Selesai</p>
+            <p class="text-xl font-black text-slate-800 font-serif-title mt-1">{{ $counts['selesai'] }}</p>
         </a>
     </div>
 
     <!-- Search Bar -->
-    <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3">
+    <div class="bg-card-cozy p-4 rounded-3xl shadow-cozy border border-cozy flex flex-col sm:flex-row items-center justify-between gap-3">
         <form action="{{ route('produksi.antrean') }}" method="GET" class="flex-1 w-full flex items-center gap-2">
             @if(request('status'))
                 <input type="hidden" name="status" value="{{ request('status') }}">
             @endif
             <div class="relative flex-1">
                 <svg class="w-5 h-5 absolute left-3 top-2.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
-                <input type="text" name="q" value="{{ request('q') }}" placeholder="Cari nomor nota atau nama pelanggan..." class="w-full pl-10 pr-4 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500">
+                <input type="text" name="q" value="{{ request('q') }}" placeholder="Cari nomor nota atau nama pelanggan..." class="w-full pl-10 pr-4 py-2 text-xs border border-cozy rounded-full bg-[#F8F5EE] focus:outline-none focus:ring-2 focus:ring-amber-500">
             </div>
-            <button type="submit" class="px-4 py-2 bg-amber-600 hover:bg-amber-700 text-white font-medium text-sm rounded-lg transition shadow-sm">
-                Filter
+            <button type="submit" class="px-5 py-2 bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs rounded-full transition shadow-sm">
+                Cari Antrean 🍃
             </button>
             @if(request('q') || request('status'))
-                <a href="{{ route('produksi.antrean') }}" class="px-3 py-2 text-slate-600 hover:text-slate-800 text-sm font-medium">
+                <a href="{{ route('produksi.antrean') }}" class="px-3 py-2 text-slate-500 hover:text-slate-800 text-xs font-semibold">
                     Reset
                 </a>
             @endif
@@ -55,7 +55,7 @@
     </div>
 
     <!-- Antrean List -->
-    <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+    <div class="bg-card-cozy rounded-3xl shadow-cozy border border-cozy overflow-hidden">
         @if($transaksiList->isEmpty())
             <div class="p-12 text-center text-slate-400">
                 <svg class="w-16 h-16 mx-auto mb-3 text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>

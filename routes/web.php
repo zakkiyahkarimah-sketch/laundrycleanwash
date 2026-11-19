@@ -90,15 +90,8 @@ Route::prefix('pengantar')->name('pengantar.')->middleware(['auth', 'role:Pengan
 
 // Role: Pelanggan
 Route::prefix('pelanggan')->name('pelanggan.')->middleware(['auth', 'role:Pelanggan'])->group(function () {
-    Route::get('/dashboard', function () {
-        return view('pelanggan.dashboard');
-    })->name('dashboard');
-
-    Route::get('/pesanan', function () {
-        return view('pelanggan.dashboard');
-    })->name('pesanan');
-
-    Route::get('/vouchers', function () {
-        return view('pelanggan.dashboard');
-    })->name('vouchers');
+    Route::get('/dashboard', [\App\Http\Controllers\Pelanggan\PortalController::class, 'dashboard'])->name('dashboard');
+    Route::get('/pesanan', [\App\Http\Controllers\Pelanggan\PortalController::class, 'pesanan'])->name('pesanan');
+    Route::get('/pesanan/{transaksi}', [\App\Http\Controllers\Pelanggan\PortalController::class, 'detailPesanan'])->name('pesanan.show');
+    Route::get('/vouchers', [\App\Http\Controllers\Pelanggan\PortalController::class, 'vouchers'])->name('vouchers');
 });

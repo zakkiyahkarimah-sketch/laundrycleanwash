@@ -61,6 +61,7 @@ Route::prefix('kasir')->name('kasir.')->middleware(['auth', 'role:Kasir,Admin'])
     Route::post('/transaksi/{transaksi}/revisi', [\App\Http\Controllers\Kasir\TransaksiController::class, 'simpanRevisi'])->name('transaksi.revisi.simpan');
     Route::post('/transaksi/{transaksi}/bayar', [\App\Http\Controllers\Kasir\PembayaranController::class, 'store'])->name('transaksi.bayar');
     Route::post('/transaksi/{transaksi}/serah', [\App\Http\Controllers\Kasir\TransaksiController::class, 'serahPakaian'])->name('transaksi.serah');
+    Route::post('/transaksi/{transaksi}/laporan-kerusakan', [\App\Http\Controllers\Produksi\ProduksiController::class, 'storeKerusakan'])->name('transaksi.laporan-kerusakan');
 
     // Pelanggan di Kasir
     Route::get('/pelanggan', [KasirPelangganController::class, 'index'])->name('pelanggan.index');
@@ -71,9 +72,10 @@ Route::prefix('kasir')->name('kasir.')->middleware(['auth', 'role:Kasir,Admin'])
 
 // Role: Produksi & Admin
 Route::prefix('produksi')->name('produksi.')->middleware(['auth', 'role:Produksi,Admin'])->group(function () {
-    Route::get('/antrean', function () {
-        return view('produksi.antrean');
-    })->name('antrean');
+    Route::get('/antrean', [\App\Http\Controllers\Produksi\ProduksiController::class, 'index'])->name('antrean');
+    Route::post('/transaksi/{transaksi}/maju-tahap', [\App\Http\Controllers\Produksi\ProduksiController::class, 'majuTahap'])->name('maju-tahap');
+    Route::post('/transaksi/{transaksi}/berat-aktual', [\App\Http\Controllers\Produksi\ProduksiController::class, 'catatBeratAktual'])->name('berat-aktual');
+    Route::post('/transaksi/{transaksi}/laporan-kerusakan', [\App\Http\Controllers\Produksi\ProduksiController::class, 'storeKerusakan'])->name('laporan-kerusakan');
 });
 
 // Role: Pengantar & Admin

@@ -176,6 +176,39 @@
                     </div>
                 </div>
             @endif
+
+            <!-- Laporan Kerusakan & Kompensasi (Rule 8) -->
+            <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-6">
+                <div class="flex items-center justify-between mb-4 border-b border-slate-100 pb-2">
+                    <h4 class="font-bold text-slate-800 text-sm uppercase tracking-wider">Laporan Kerusakan & Kehilangan</h4>
+                    @if($transaksi->status_transaksi !== 'Dibatalkan')
+                        <button type="button" onclick="document.getElementById('modalKerusakanKasir').classList.remove('hidden')" class="px-2.5 py-1 text-xs font-semibold text-rose-700 bg-rose-50 hover:bg-rose-100 rounded-lg border border-rose-200 transition">
+                            + Lapor Insiden
+                        </button>
+                    @endif
+                </div>
+
+                <div class="space-y-3">
+                    @forelse($transaksi->laporanKerusakan as $lk)
+                        <div class="p-3 bg-rose-50 rounded-lg border border-rose-200 text-xs">
+                            <div class="flex justify-between font-semibold text-rose-900">
+                                <span>{{ $lk->jenis_kejadian === 'RUSAK' ? '⚠️ Pakaian Rusak' : '❌ Pakaian Hilang' }}</span>
+                                <span>{{ $lk->tanggal->format('d/m/Y H:i') }}</span>
+                            </div>
+                            <p class="text-rose-800 mt-1 font-medium">{{ $lk->deskripsi }}</p>
+                            @if($lk->detailPakaian)
+                                <p class="text-rose-700 text-[11px] mt-0.5">Item: {{ $lk->detailPakaian->nama_pakaian }}</p>
+                            @endif
+                            <div class="flex justify-between text-rose-900 mt-1 pt-1 border-t border-rose-200 font-bold">
+                                <span>Kompensasi (Memotong Tagihan):</span>
+                                <span>Rp {{ number_format($lk->nilai_kompensasi, 0, ',', '.') }}</span>
+                            </div>
+                        </div>
+                    @empty
+                        <p class="text-xs text-slate-400 italic">Tidak ada laporan kerusakan atau kehilangan pakaian.</p>
+                    @endforelse
+                </div>
+            </div>
         </div>
 
         <!-- Right: Payments & Production Timeline -->
@@ -296,6 +329,60 @@
                 <button type="button" onclick="document.getElementById('modalBayarKasir').classList.add('hidden')"
                         class="px-4 py-2 border border-slate-300 text-slate-600 rounded-lg text-sm font-semibold hover:bg-slate-50">Batal</button>
                 <button type="submit" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-sm font-semibold">Simpan Pembayaran</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Modal Lapor Kerusakan Kasir -->
+<div id="modalKerusakanKasir" class="hidden fixed inset-0 bg-slate-900/60 z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl">
+        <h3 class="text-base font-bold text-red-700 flex items-center mb-1">
+            <svg class="w-5 h-5 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+            Laporan Kerusakan / Kehilangan
+        </h3>
+        <p class="text-xs text-slate-500 mb-4">Nota: <strong class="font-mono text-slate-800">{{ $transaksi->no_nota }}</strong></p>
+
+        <form action="{{ route('kasir.transaksi.laporan-kerusakan', $transaksi) }}" method="POST" class="space-y-3">
+            @csrf
+            <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Item Pakaian (Opsional)</label>
+                <select name="detail_pakaian_id" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs focus:ring-2 focus:ring-red-500">
+                    <option value="">-- Seluruh / Umum --</option>
+                    @foreach($transaksi->detailPakaian as $dp)
+                        <option value="{{ $dp->id }}">{{ $dp->nama_pakaian }} ({{ $dp->jumlah }} pcs)</option>
+                    @endforeach
+                </select>
+            </div>
+            <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Jenis Kejadian</label>
+                <div class="grid grid-cols-2 gap-2">
+                    <label class="flex items-center p-2 border border-slate-200 rounded-lg cursor-pointer hover:bg-slate-50 text-xs">
+                        <input type="radio" name="jenis_kejadian" value="RUSAK" checked class="text-red-600 focus:ring-red-500 mr-2">
+                        <span>Pakaian Rusak</span>
+                    </label>
+                    <label class="flex items-center p-2 border border-slate-200 rounded-lg cursor-pointer hover:bg-slate-50 text-xs">
+                        <input type="radio" name="jenis_kejadian" value="HILANG" class="text-red-600 focus:ring-red-500 mr-2">
+                        <span>Pakaian Hilang</span>
+                    </label>
+                </div>
+            </div>
+            <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Deskripsi Kejadian</label>
+                <textarea name="deskripsi" required rows="2" placeholder="Jelaskan kondisi kerusakan atau kronologi..." class="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs focus:ring-2 focus:ring-red-500"></textarea>
+            </div>
+            <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Nilai Kompensasi (Rp)</label>
+                <div class="relative">
+                    <span class="absolute left-3 top-2 text-xs text-slate-400 font-bold">Rp</span>
+                    <input type="number" min="0" step="1000" name="nilai_kompensasi" required placeholder="0" class="w-full pl-9 pr-3 py-2 border border-slate-300 rounded-lg text-sm font-semibold focus:ring-2 focus:ring-red-500">
+                </div>
+                <p class="text-[11px] text-red-600 mt-1">Nilai kompensasi akan memotong sisa tagihan pelanggan secara otomatis.</p>
+            </div>
+            <div class="pt-3 flex justify-end space-x-2">
+                <button type="button" onclick="document.getElementById('modalKerusakanKasir').classList.add('hidden')"
+                        class="px-4 py-2 border border-slate-300 text-slate-600 rounded-lg text-xs font-semibold hover:bg-slate-50">Batal</button>
+                <button type="submit" class="px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded-lg text-xs font-semibold">Simpan Laporan</button>
             </div>
         </form>
     </div>

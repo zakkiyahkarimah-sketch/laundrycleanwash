@@ -158,4 +158,47 @@ class Transaksi extends Model
     {
         return $this->status_transaksi === 'Selesai';
     }
+
+    public function currentTahap(): ?TahapLayanan
+    {
+        $lastRiwayat = $this->riwayatStatusProduksi()
+            ->whereNotNull('tahap_layanan_id')
+            ->orderByDesc('id')
+            ->first();
+
+        return $lastRiwayat ? $lastRiwayat->tahapLayanan : null;
+    }
+
+    public function nextTahap(): ?TahapLayanan
+    {
+        if (in_array($this->status_transaksi, ['Selesai', 'Sudah Diambil', 'Dibatalkan'])) {
+            return null;
+        }
+
+        $allTahap = $this->jenisLayanan->tahapLayanan()->orderBy('urutan')->get();
+        if ($allTahap->isEmpty()) {
+            return null;
+        }
+
+        $current = $this->currentTahap();
+        if (!$current) {
+            return $allTahap->first();
+        }
+
+        $currentIndex = $allTahap->search(fn($t) => $t->id === $current->id);
+        if ($currentIndex === false) {
+            return $allTahap->first();
+        }
+
+        if ($currentIndex + 1 < $allTahap->count()) {
+            return $allTahap[$currentIndex + 1];
+        }
+
+        return null;
+    }
+
+    public function isAllTahapCompleted(): bool
+    {
+        return $this->status_transaksi === 'Selesai' || $this->status_transaksi === 'Sudah Diambil';
+    }
 }

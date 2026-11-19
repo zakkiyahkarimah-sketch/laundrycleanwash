@@ -26,13 +26,10 @@ Route::post('/logout', [AuthController::class, 'logout'])->name('logout')->middl
 
 // Role: Admin (Pemilik)
 Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:Admin'])->group(function () {
-    Route::get('/dashboard', function () {
-        return view('admin.dashboard');
-    })->name('dashboard');
+    Route::get('/dashboard', [\App\Http\Controllers\Admin\DashboardController::class, 'index'])->name('dashboard');
 
-    Route::get('/users', function () {
-        return 'Kelola Pengguna';
-    })->name('users.index');
+    // Kelola Akun Pengguna
+    Route::resource('users', \App\Http\Controllers\Admin\UserController::class)->except(['create', 'show', 'edit']);
 
     // Master Data Pelanggan
     Route::resource('pelanggan', AdminPelangganController::class)->except(['create', 'show', 'edit']);

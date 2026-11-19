@@ -1,0 +1,16 @@
+/* CleanWash Custom CSS & Print Utility */
+@media print {
+    .no-print {
+        display: none !important;
+    }
+    .print-only {
+        display: block !important;
+    }
+    body {
+        background: white !important;
+        color: black !important;
+    }
+}
+.sidebar-transition {
+    transition: all 0.2s ease-in-out;
+}

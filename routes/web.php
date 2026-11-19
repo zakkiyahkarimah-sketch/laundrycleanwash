@@ -50,13 +50,17 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:Admin'])->grou
 
 // Role: Kasir & Admin
 Route::prefix('kasir')->name('kasir.')->middleware(['auth', 'role:Kasir,Admin'])->group(function () {
-    Route::get('/transaksi', function () {
-        return view('kasir.transaksi.index');
-    })->name('transaksi.index');
-
-    Route::get('/transaksi/create', function () {
-        return view('kasir.transaksi.index');
-    })->name('transaksi.create');
+    // Transaksi Kasir
+    Route::get('/transaksi', [\App\Http\Controllers\Kasir\TransaksiController::class, 'index'])->name('transaksi.index');
+    Route::get('/transaksi/create', [\App\Http\Controllers\Kasir\TransaksiController::class, 'create'])->name('transaksi.create');
+    Route::post('/transaksi', [\App\Http\Controllers\Kasir\TransaksiController::class, 'store'])->name('transaksi.store');
+    Route::get('/transaksi/{transaksi}', [\App\Http\Controllers\Kasir\TransaksiController::class, 'show'])->name('transaksi.show');
+    Route::get('/transaksi/{transaksi}/nota', [\App\Http\Controllers\Kasir\TransaksiController::class, 'printNota'])->name('transaksi.nota');
+    Route::post('/transaksi/{transaksi}/batal', [\App\Http\Controllers\Kasir\TransaksiController::class, 'batalkan'])->name('transaksi.batal');
+    Route::get('/transaksi/{transaksi}/revisi', [\App\Http\Controllers\Kasir\TransaksiController::class, 'formRevisi'])->name('transaksi.revisi');
+    Route::post('/transaksi/{transaksi}/revisi', [\App\Http\Controllers\Kasir\TransaksiController::class, 'simpanRevisi'])->name('transaksi.revisi.simpan');
+    Route::post('/transaksi/{transaksi}/bayar', [\App\Http\Controllers\Kasir\PembayaranController::class, 'store'])->name('transaksi.bayar');
+    Route::post('/transaksi/{transaksi}/serah', [\App\Http\Controllers\Kasir\TransaksiController::class, 'serahPakaian'])->name('transaksi.serah');
 
     // Pelanggan di Kasir
     Route::get('/pelanggan', [KasirPelangganController::class, 'index'])->name('pelanggan.index');

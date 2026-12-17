@@ -13,7 +13,7 @@
                     EXECUTIVE OWNER DASHBOARD
                 </span>
                 <span class="text-xs text-indigo-300">•</span>
-                <span class="text-xs text-indigo-300 font-medium">Bento Cozy Analytics</span>
+                <span class="text-xs text-indigo-300 font-medium">CleanWash Analytics</span>
             </div>
             <h3 class="text-2xl sm:text-3xl font-black font-serif-title tracking-wide text-white">
                 Ringkasan Finansial dan Operasional Usaha
@@ -22,26 +22,21 @@
                 Laporan uang masuk riil, piutang pelanggan, klaim kompensasi kerusakan, dan kontribusi omset per layanan laundry CleanWash.
             </p>
         </div>
-        <div class="flex flex-col sm:flex-row items-start sm:items-center gap-3">
-            <div class="px-4 py-2.5 rounded-2xl bg-white/10 backdrop-blur-md text-white text-xs font-bold border border-white/15">
-                📅 {{ now()->translatedFormat('l, d F Y') }}
-            </div>
-        </div>
     </div>
 
     <!-- BENTO GRID (Sesuai Referensi Gambar Animal Crossing / Cozy Dashboard) -->
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
 
-        <!-- CARD 1: ÖVERSIKT (Ringkasan Skor & Kalender Mini) -->
+        <!-- CARD 1: Ringkasan Harian -->
         <div class="bg-card-cozy border border-cozy rounded-3xl p-5 shadow-cozy flex flex-col justify-between">
             <div>
                 <!-- Card Header -->
                 <div class="flex items-center justify-between pb-3 border-b border-cozy">
                     <div class="flex items-center space-x-2">
-                        <span class="text-emerald-700 text-base">🍃</span>
-                        <h4 class="font-serif-title font-bold text-slate-800 text-base">Översikt (Ringkasan)</h4>
+                        <span class="text-emerald-700 text-base">🧺</span>
+                        <h4 class="font-serif-title font-bold text-slate-800 text-base">Ringkasan Harian</h4>
                     </div>
-                    <span class="text-[10px] text-slate-400 font-semibold uppercase tracking-wider">Harian</span>
+                    <span class="text-[10px] text-slate-400 font-semibold uppercase tracking-wider">Outlet</span>
                 </div>
 
                 <!-- Rating / Skor Layanan -->
@@ -61,29 +56,21 @@
                     </div>
                 </div>
 
-                <!-- Mini Calendar (Persis Tampilan Kalender pada Gambar) -->
-                <div class="mt-4 p-3 bg-white rounded-2xl border border-cozy">
-                    <div class="flex items-center justify-between text-xs font-bold text-slate-700 mb-2">
-                        <span>&lsaquo;</span>
-                        <span class="font-serif-title text-indigo-900">{{ now()->translatedFormat('F Y') }}</span>
-                        <span>&rsaquo;</span>
+                <!-- Ringkasan Cepat Operasional -->
+                <div class="mt-4 grid grid-cols-2 gap-3">
+                    <div class="p-3 bg-white rounded-2xl border border-cozy text-center">
+                        <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Sedang Diproses</span>
+                        <p class="text-xl font-black text-indigo-700 mt-1">
+                            {{ $statusCounts['Diterima'] + $statusCounts['Dicuci'] + $statusCounts['Dikeringkan'] + $statusCounts['Disetrika'] }}
+                        </p>
+                        <span class="text-[10px] text-slate-500">Nota Aktif</span>
                     </div>
-                    <!-- Calendar Day Labels -->
-                    <div class="grid grid-cols-7 gap-1 text-center text-[10px] font-extrabold text-slate-400 mb-1">
-                        <span>M</span><span>T</span><span>O</span><span>T</span><span>F</span><span>L</span><span>S</span>
-                    </div>
-                    <!-- Calendar Dates Mock/Dynamic -->
-                    <div class="grid grid-cols-7 gap-1 text-center text-[11px] font-medium text-slate-600">
-                        <span class="text-slate-300">28</span><span class="text-slate-300">29</span><span class="text-slate-300">30</span>
-                        <span>1</span><span>2</span><span>3</span><span>4</span>
-                        <span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span>
-                        <span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span>
-                        <!-- Highlight Today -->
-                        <span class="w-6 h-6 mx-auto rounded-full bg-emerald-600 text-white font-bold flex items-center justify-center text-[10px] shadow-sm">
-                            {{ now()->day }}
-                        </span>
-                        <span>20</span><span>21</span><span>22</span><span>23</span><span>24</span><span>25</span>
-                        <span>26</span><span>27</span><span>28</span><span>29</span><span>30</span><span>31</span><span class="text-slate-300">1</span>
+                    <div class="p-3 bg-white rounded-2xl border border-cozy text-center">
+                        <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Siap Diambil</span>
+                        <p class="text-xl font-black text-emerald-700 mt-1">
+                            {{ $statusCounts['Selesai'] }}
+                        </p>
+                        <span class="text-[10px] text-slate-500">Nota Selesai</span>
                     </div>
                 </div>
             </div>
@@ -98,16 +85,16 @@
             </div>
         </div>
 
-        <!-- CARD 2: UPPGIFTER (Target & Tugas Operasional dengan Progress Bars) -->
+        <!-- CARD 2: Target & Metrik Keuangan -->
         <div class="bg-card-cozy border border-cozy rounded-3xl p-5 shadow-cozy flex flex-col justify-between">
             <div>
                 <!-- Card Header -->
                 <div class="flex items-center justify-between pb-3 border-b border-cozy">
                     <div class="flex items-center space-x-2">
-                        <span class="text-emerald-700 text-base">🍃</span>
-                        <h4 class="font-serif-title font-bold text-slate-800 text-base">Uppgifter (Target & Metrik)</h4>
+                        <span class="text-emerald-700 text-base">📊</span>
+                        <h4 class="font-serif-title font-bold text-slate-800 text-base">Target & Metrik Keuangan</h4>
                     </div>
-                    <span class="text-[11px] text-indigo-600 hover:text-indigo-800 font-bold cursor-pointer">Lihat Detail</span>
+                    <a href="{{ route('kasir.transaksi.index') }}" class="text-[11px] text-indigo-600 hover:text-indigo-800 font-bold">Lihat Detail</a>
                 </div>
 
                 <!-- List of Tasks with Progress Bars (Persis Gambar) -->
@@ -193,21 +180,21 @@
             </div>
         </div>
 
-        <!-- CARD 3: SENASTE BILDEN (Sorotan Fasilitas Operasional) -->
+        <!-- CARD 3: Sorotan Fasilitas Operasional -->
         <div class="bg-card-cozy border border-cozy rounded-3xl p-5 shadow-cozy flex flex-col justify-between">
             <div>
                 <!-- Card Header -->
                 <div class="flex items-center justify-between pb-3 border-b border-cozy">
                     <div class="flex items-center space-x-2">
-                        <span class="text-emerald-700 text-base">🍃</span>
-                        <h4 class="font-serif-title font-bold text-slate-800 text-base">Senaste bilden (Sorotan)</h4>
+                        <span class="text-emerald-700 text-base">✨</span>
+                        <h4 class="font-serif-title font-bold text-slate-800 text-base">Sorotan Fasilitas</h4>
                     </div>
-                    <span class="text-[11px] text-slate-400 cursor-pointer">Galeri</span>
+                    <span class="text-[11px] text-slate-400 font-semibold">CleanWash</span>
                 </div>
 
-                <!-- Showcase Frame (Persis Gambar Scenic Snapshot) -->
+                <!-- Showcase Frame -->
                 <div class="mt-4 relative rounded-2xl overflow-hidden border border-cozy shadow-sm group">
-                    <img src="https://images.unsplash.com/photo-1517677208171-0bc6725a3e60?auto=format&fit=crop&w=800&q=80"
+                    <img src="https://images.unsplash.com/photo-1545173168-9f1947eebb7f?auto=format&fit=crop&w=800&q=80"
                          alt="CleanWash Modern Laundromat"
                          class="w-full h-44 object-cover group-hover:scale-105 transition duration-500">
                     <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
@@ -222,8 +209,8 @@
                 </div>
 
                 <div class="mt-3 text-[11px] text-slate-500 space-y-0.5">
-                    <p class="font-semibold text-slate-700">Workshop Produksi Utama ✨</p>
-                    <p class="text-[10px] text-slate-400">{{ now()->translatedFormat('d F Y') }} • Kondisi prima</p>
+                    <p class="font-semibold text-slate-700">Workshop Produksi Utama</p>
+                    <p class="text-[10px] text-slate-400">Standar operasional kebersihan prima</p>
                 </div>
             </div>
 
@@ -233,14 +220,14 @@
             </div>
         </div>
 
-        <!-- CARD 4: SAMLINGAR (Koleksi Layanan & Kontribusi Omset) -->
+        <!-- CARD 4: Katalog Layanan & Kontribusi Omset -->
         <div class="bg-card-cozy border border-cozy rounded-3xl p-5 shadow-cozy flex flex-col justify-between">
             <div>
                 <!-- Card Header -->
                 <div class="flex items-center justify-between pb-3 border-b border-cozy">
                     <div class="flex items-center space-x-2">
-                        <span class="text-emerald-700 text-base">🍃</span>
-                        <h4 class="font-serif-title font-bold text-slate-800 text-base">Samlingar (Katalog Layanan)</h4>
+                        <span class="text-emerald-700 text-base">🧼</span>
+                        <h4 class="font-serif-title font-bold text-slate-800 text-base">Katalog Layanan</h4>
                     </div>
                     <a href="{{ route('admin.layanan.index') }}" class="text-[11px] text-indigo-600 font-bold hover:underline">
                         Kelola
@@ -298,14 +285,14 @@
             </div>
         </div>
 
-        <!-- CARD 5: MIN Ö (Peta Pipa Alur Operasional Cucian) -->
+        <!-- CARD 5: Alur Status Cucian -->
         <div class="bg-card-cozy border border-cozy rounded-3xl p-5 shadow-cozy flex flex-col justify-between">
             <div>
                 <!-- Card Header -->
                 <div class="flex items-center justify-between pb-3 border-b border-cozy">
                     <div class="flex items-center space-x-2">
-                        <span class="text-emerald-700 text-base">🍃</span>
-                        <h4 class="font-serif-title font-bold text-slate-800 text-base">Min ö (Pipa Alur Status)</h4>
+                        <span class="text-emerald-700 text-base">🔄</span>
+                        <h4 class="font-serif-title font-bold text-slate-800 text-base">Alur Status Cucian</h4>
                     </div>
                     <a href="{{ route('kasir.transaksi.index') }}" class="text-[11px] text-indigo-600 font-bold hover:underline">
                         Buka Nota
@@ -359,14 +346,14 @@
             </div>
         </div>
 
-        <!-- CARD 6: INVÅNARE (Tim Staf Operasional CleanWash Bertugas) -->
+        <!-- CARD 6: Tim Staf Operasional CleanWash Bertugas -->
         <div class="bg-card-cozy border border-cozy rounded-3xl p-5 shadow-cozy flex flex-col justify-between">
             <div>
                 <!-- Card Header -->
                 <div class="flex items-center justify-between pb-3 border-b border-cozy">
                     <div class="flex items-center space-x-2">
-                        <span class="text-emerald-700 text-base">🍃</span>
-                        <h4 class="font-serif-title font-bold text-slate-800 text-base">Invånare (Staf Bertugas)</h4>
+                        <span class="text-emerald-700 text-base">👥</span>
+                        <h4 class="font-serif-title font-bold text-slate-800 text-base">Staf Bertugas</h4>
                     </div>
                     <a href="{{ route('admin.users.index') }}" class="text-[11px] text-indigo-600 font-bold hover:underline">
                         Kelola
@@ -429,11 +416,11 @@
 
     </div>
 
-    <!-- BOTTOM WIDE CARD: ANTECKNINGAR (Catatan, Ide, & Voucher Memo) -->
+    <!-- BOTTOM WIDE CARD: Catatan Operasional & Pengumuman -->
     <div class="bg-card-cozy border border-cozy rounded-3xl p-6 shadow-cozy">
         <div class="flex items-center space-x-2 pb-3 border-b border-cozy mb-4">
-            <span class="text-emerald-700 text-base">🍃</span>
-            <h4 class="font-serif-title font-bold text-slate-800 text-base">Anteckningar (Catatan Operasional & Pengumuman)</h4>
+            <span class="text-emerald-700 text-base">📝</span>
+            <h4 class="font-serif-title font-bold text-slate-800 text-base">Catatan Operasional & Pengumuman</h4>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">

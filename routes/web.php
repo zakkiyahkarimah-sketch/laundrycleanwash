@@ -15,13 +15,12 @@ use App\Http\Controllers\Kasir\PelangganController as KasirPelangganController;
 */
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::post('/pesan', [HomeController::class, 'pesan'])->name('pesan');
 Route::post('/lacak', [HomeController::class, 'lacak'])->name('lacak');
 
 // Autentikasi
-Route::middleware('guest')->group(function () {
-    Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
-    Route::post('/login', [AuthController::class, 'login']);
-});
+Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
+Route::post('/login', [AuthController::class, 'login'])->middleware('guest');
 
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout')->middleware('auth');
 

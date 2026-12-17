@@ -21,20 +21,11 @@
 </head>
 <body class="bg-white text-slate-800 antialiased font-sans">
 
-    <!-- 1. TOP HEADER BAR (Seperti pada Gambar) -->
+    <!-- 1. TOP HEADER BAR -->
     <div class="border-b border-slate-100 bg-white text-xs text-slate-500 py-2.5 px-4 sm:px-8">
         <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-2">
-            <!-- Social Icons Left -->
-            <div class="flex items-center space-x-3">
-                <a href="#" class="text-slate-400 hover:text-sky-600 transition" title="Facebook">
-                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-                </a>
-                <a href="#" class="text-slate-400 hover:text-sky-600 transition" title="Twitter">
-                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-                </a>
-                <a href="#" class="text-slate-400 hover:text-sky-600 transition" title="Instagram">
-                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-                </a>
+            <div class="text-[11px] font-semibold text-slate-500">
+                Layanan Pelanggan CleanWash EXPRESS
             </div>
 
             <!-- Contacts Right -->
@@ -69,7 +60,6 @@
                 <a href="#home" class="text-sky-600 hover:text-sky-700 transition">HOME</a>
                 <a href="#process" class="hover:text-sky-600 transition">PROCESS</a>
                 <a href="#about" class="hover:text-sky-600 transition">ABOUT US</a>
-                <a href="#features" class="hover:text-sky-600 transition">FEATURES</a>
                 <a href="#services" class="hover:text-sky-600 transition">SERVICES</a>
                 <a href="#lacak" class="text-indigo-600 font-extrabold hover:text-indigo-800 transition flex items-center">
                     <span class="w-2 h-2 rounded-full bg-emerald-500 mr-1.5 animate-pulse"></span>
@@ -78,27 +68,11 @@
                 <a href="#contact" class="hover:text-sky-600 transition">CONTACT</a>
             </nav>
 
-            <!-- CTA Button Right (GET STARTED Pill Button) -->
-            <div class="flex items-center space-x-3">
-                @auth
-                    @php
-                        $user = Auth::user();
-                        $targetRoute = match ($user->role) {
-                            'Admin' => route('admin.dashboard'),
-                            'Kasir' => route('kasir.transaksi.index'),
-                            'Produksi' => route('produksi.antrean'),
-                            'Pengantar' => route('pengantar.tugas.index'),
-                            default => route('home'),
-                        };
-                    @endphp
-                    <a href="{{ $targetRoute }}" class="px-6 py-2.5 rounded-full bg-sky-500 hover:bg-sky-600 text-white font-bold text-xs uppercase tracking-wider shadow-md shadow-sky-500/25 transition">
-                        DASHBOARD ({{ $user->role }})
-                    </a>
-                @else
-                    <a href="{{ route('login') }}" class="px-7 py-2.5 rounded-full bg-sky-500 hover:bg-sky-600 text-white font-bold text-xs uppercase tracking-wider shadow-md shadow-sky-500/25 transition">
-                        GET STARTED
-                    </a>
-                @endauth
+            <!-- CTA Button Right (Pelanggan) -->
+            <div class="flex items-center">
+                <a href="#pesan" class="px-6 py-2.5 rounded-full bg-sky-500 hover:bg-sky-600 text-white font-bold text-xs uppercase tracking-wider shadow-md shadow-sky-500/25 transition">
+                    PESAN LAYANAN
+                </a>
             </div>
         </div>
     </header>
@@ -118,8 +92,8 @@
 
             <!-- Buttons -->
             <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
-                <a href="#services" class="px-8 py-3 rounded-full bg-white hover:bg-slate-100 text-sky-700 font-extrabold text-xs uppercase tracking-wider shadow-lg transition">
-                    GET STARTED
+                <a href="#pesan" class="px-8 py-3 rounded-full bg-white hover:bg-slate-100 text-sky-700 font-extrabold text-xs uppercase tracking-wider shadow-lg transition">
+                    PESAN SEKARANG (PELANGGAN)
                 </a>
                 <a href="#lacak" class="px-8 py-3 rounded-full bg-sky-500/30 hover:bg-sky-500/40 text-white border border-white/30 font-extrabold text-xs uppercase tracking-wider backdrop-blur-sm transition">
                     LACAK STATUS NOTA
@@ -404,7 +378,9 @@
                     </div>
 
                     <div class="mt-6 pt-4 border-t border-slate-100">
-                        <a href="#contact" class="block w-full py-2.5 text-center rounded-xl bg-slate-50 hover:bg-sky-50 text-slate-700 hover:text-sky-700 font-bold text-xs transition">
+                        <a href="#pesan"
+                           onclick="pilihLayananPelanggan({{ $srv->id }})"
+                           class="block w-full py-2.5 text-center rounded-xl bg-slate-50 hover:bg-sky-50 text-slate-700 hover:text-sky-700 font-bold text-xs transition">
                             Pesan Layanan &rarr;
                         </a>
                     </div>
@@ -412,6 +388,107 @@
             @endforeach
         </div>
     </section>
+
+    <!-- 7B. FORM PEMESANAN MANDIRI PELANGGAN (Hanya Pilih Layanan, Nama, Nomor Handphone) -->
+    <section id="pesan" class="py-16 bg-sky-50/70 border-t border-sky-100 px-4 sm:px-8">
+        <div class="max-w-2xl mx-auto">
+            <div class="text-center mb-8">
+                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-sky-100 text-sky-800 mb-2">
+                    Khusus Pelanggan (Tanpa Login)
+                </span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+                    Pesan Layanan Laundry
+                </h2>
+                <p class="text-xs sm:text-sm text-slate-500 mt-1">
+                    Cukup pilih layanan, masukkan nama lengkap, nomor handphone, dan alamat Anda.
+                </p>
+            </div>
+
+            <div class="bg-white p-6 sm:p-8 rounded-3xl shadow-md border border-slate-200">
+                @if(session('success'))
+                    <div class="mb-5 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-800 font-semibold">
+                        {{ session('success') }}
+                    </div>
+                @endif
+
+                @if(session('error'))
+                    <div class="mb-5 p-4 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700 font-semibold">
+                        {{ session('error') }}
+                    </div>
+                @endif
+
+                @if($errors->any())
+                    <div class="mb-5 p-4 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700 space-y-1">
+                        @foreach($errors->all() as $err)
+                            <p>{{ $err }}</p>
+                        @endforeach
+                    </div>
+                @endif
+
+                <form action="{{ route('pesan') }}" method="POST" class="space-y-4">
+                    @csrf
+                    <div>
+                        <label for="jenis_layanan_id" class="block text-xs font-bold text-slate-700 mb-1.5">
+                            Pilih Layanan
+                        </label>
+                        <select id="jenis_layanan_id" name="jenis_layanan_id" required
+                                class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm bg-white focus:ring-2 focus:ring-sky-500 focus:outline-none">
+                            <option value="">-- Pilih Layanan Laundry --</option>
+                            @foreach($services as $srv)
+                                @php
+                                    $tarifReg = $srv->tarifLayanan->firstWhere('tingkat_kecepatan', 'REGULER') ?? $srv->tarifLayanan->first();
+                                @endphp
+                                <option value="{{ $srv->id }}" {{ old('jenis_layanan_id') == $srv->id ? 'selected' : '' }}>
+                                    {{ $srv->nama }}@if($tarifReg) — Rp {{ number_format($tarifReg->harga, 0, ',', '.') }}/{{ $srv->satuan }}@endif
+                                </option>
+                            @endforeach
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="nama_pelanggan" class="block text-xs font-bold text-slate-700 mb-1.5">
+                            Nama Lengkap
+                        </label>
+                        <input id="nama_pelanggan" type="text" name="nama" value="{{ old('nama') }}" required
+                               placeholder="Masukkan nama Anda"
+                               class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-sky-500 focus:outline-none">
+                    </div>
+
+                    <div>
+                        <label for="no_telepon_pelanggan" class="block text-xs font-bold text-slate-700 mb-1.5">
+                            Nomor Handphone (WhatsApp)
+                        </label>
+                        <input id="no_telepon_pelanggan" type="tel" name="no_telepon" value="{{ old('no_telepon') }}" required
+                               placeholder="Contoh: 081234567890"
+                               class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-sky-500 focus:outline-none">
+                    </div>
+
+                    <div>
+                        <label for="alamat_pelanggan" class="block text-xs font-bold text-slate-700 mb-1.5">
+                            Alamat Lengkap
+                        </label>
+                        <textarea id="alamat_pelanggan" name="alamat" rows="2" required
+                                  placeholder="Masukkan alamat lengkap untuk penjemputan / pengantaran"
+                                  class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-sky-500 focus:outline-none">{{ old('alamat') }}</textarea>
+                    </div>
+
+                    <button type="submit"
+                            class="w-full py-3.5 bg-sky-500 hover:bg-sky-600 text-white font-extrabold text-xs uppercase tracking-wider rounded-xl shadow-md shadow-sky-500/20 transition">
+                        Kirim Pesanan Sekarang
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        function pilihLayananPelanggan(id) {
+            const select = document.getElementById('jenis_layanan_id');
+            if (select) {
+                select.value = id;
+            }
+        }
+    </script>
 
     <!-- 8. ABOUT US & FEATURES SUMMARY -->
     <section id="about" class="py-20 bg-slate-900 text-white px-4 sm:px-8">
@@ -480,14 +557,13 @@
                 <p class="text-[11px] text-sky-400">Buka setiap hari untuk kebutuhan Anda</p>
             </div>
 
-            <!-- Akses Staf -->
-            <div class="space-y-3">
-                <h4 class="text-xs font-bold uppercase tracking-wider text-white">Akses Sistem</h4>
-                <p class="text-[11px] text-slate-500">
-                    Khusus staf operasional laundry CleanWash.
-                </p>
-                <a href="{{ route('login') }}" class="inline-block px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs uppercase tracking-wider transition">
-                    Login Staf Operasional &rarr;
+            <!-- Hubungi Kami -->
+            <div class="space-y-2">
+                <h4 class="text-xs font-bold uppercase tracking-wider text-white">Hubungi Kami</h4>
+                <p class="text-[11px]">Telepon / WA: (031) 555-CLEAN</p>
+                <p class="text-[11px]">Email: info@cleanwash.express</p>
+                <a href="#pesan" class="inline-block mt-2 px-5 py-2 rounded-xl bg-sky-500 hover:bg-sky-600 text-white font-bold text-xs uppercase tracking-wider transition">
+                    Pesan Sekarang &rarr;
                 </a>
             </div>
         </div>
